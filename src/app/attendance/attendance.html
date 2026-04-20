@@ -1,0 +1,39 @@
+<!-- ngSkipHydration prevents the server/client mismatch error -->
+<div ngSkipHydration style="padding: 20px; border: 1px solid #ccc; margin-bottom: 20px; font-family: sans-serif;">
+  <h2 style="color: #2c3e50;">Step 1: Mark Attendance</h2>
+  
+  <table border="1" style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+    <thead style="background-color: #f2f2f2;">
+      <tr>
+        <th style="padding: 10px; text-align: left;">Student Name</th>
+        <th style="padding: 10px; text-align: center;">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of students">
+        <td style="padding: 10px;">{{ s.name }}</td>
+        <td style="padding: 10px; text-align: center;">
+          <!-- Proper (click) binding and dynamic background colors -->
+          <button 
+            (click)="mark(s.id, 'Present')" 
+            [style.background-color]="s.status === 'Present' ? '#4CAF50' : '#fff'"
+            [style.color]="s.status === 'Present' ? '#fff' : '#000'"
+            style="padding: 5px 15px; cursor: pointer; border: 1px solid #ccc; margin-right: 5px;">
+            Present
+          </button>
+          
+          <button 
+            (click)="mark(s.id, 'Absent')" 
+            [style.background-color]="s.status === 'Absent' ? '#f44336' : '#fff'"
+            [style.color]="s.status === 'Absent' ? '#fff' : '#000'"
+            style="padding: 5px 15px; cursor: pointer; border: 1px solid #ccc;">
+            Absent
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- This component must receive the students array to update the report -->
+<app-report [studentData]="students"></app-report>

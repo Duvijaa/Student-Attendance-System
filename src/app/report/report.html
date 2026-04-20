@@ -1,0 +1,26 @@
+<div ngSkipHydration style="padding: 20px; background: #f9f9f9; border: 1px solid #444; font-family: sans-serif;">
+  <h2 style="color: #2c3e50;">Step 2: Attendance Report</h2>
+  
+  <div style="background: #fff; padding: 15px; border-radius: 5px; border: 1px solid #ddd;">
+    <p><strong>Total Students:</strong> {{ studentData.length }}</p>
+    <p><strong>Present:</strong> <span style="color: green;">{{ getStats().present }}</span></p>
+    <p><strong>Absent:</strong> <span style="color: red;">{{ getStats().absent }}</span></p>
+  </div>
+
+  <hr style="margin: 20px 0;">
+
+  <ul style="list-style-type: none; padding: 0;">
+    <li *ngFor="let s of studentData" style="padding: 8px 0; border-bottom: 1px dotted #ccc;">
+      <strong>{{ s.name }}</strong> — 
+      <span [style.color]="s.status === 'Present' ? 'green' : (s.status === 'Absent' ? 'red' : 'gray')">
+        {{ s.status }}
+      </span>
+    </li>
+  </ul>
+
+  <button 
+    (click)="printReport()" 
+    style="margin-top: 15px; padding: 10px 20px; background-color: #34495e; color: white; border: none; border-radius: 4px; cursor: pointer;">
+    Print Report
+  </button>
+</div>
